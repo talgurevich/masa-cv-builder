@@ -17,7 +17,6 @@ interface Props {
 export function CVPreviewPane({
   cvId,
   data,
-  status,
   pdfPath,
   onPdfPath,
   onChange,
@@ -66,7 +65,11 @@ export function CVPreviewPane({
     }
   }
 
-  const ready = status === "complete" || status === "tuned";
+  // Export is available at any stage, as soon as there is something to export.
+  // (It used to wait for status "complete", which only mark_complete sets, so
+  // imported CVs and anyone who skipped a section could never export.)
+  const ready = hasContent(data);
+  const notReadyTitle = "אין עדיין תוכן בקורות החיים";
 
   return (
     <div className="flex flex-col h-full">
@@ -89,7 +92,7 @@ export function CVPreviewPane({
             title={
               ready
                 ? "הפק PDF מוכן להורדה"
-                : "קודם נסיים למלא את כל הסעיפים"
+                : notReadyTitle
             }
             className="rounded-lg bg-ink text-white px-3 py-1.5 text-sm font-medium disabled:opacity-50 hover:bg-ink/90 transition"
           >
@@ -101,7 +104,7 @@ export function CVPreviewPane({
             title={
               ready
                 ? "הורד קובץ Word לעריכה"
-                : "קודם נסיים למלא את כל הסעיפים"
+                : notReadyTitle
             }
             className="rounded-lg border border-ink text-ink px-3 py-1.5 text-sm font-medium disabled:opacity-50 hover:bg-ink/5 transition"
           >
@@ -118,5 +121,19 @@ export function CVPreviewPane({
         </div>
       </div>
     </div>
+  );
+}
+
+function hasContent(cv: CVData): boolean {
+  return (
+    Object.values(cv.personal ?? {}).some((v) => typeof v === "string" && v.trim() !== "") ||
+    !!cv.summary?.trim() ||
+    cv.education.length > 0 ||
+    cv.experience.length > 0 ||
+    !!(cv.military?.role || cv.military?.unit) ||
+    cv.volunteering.length > 0 ||
+    (cv.skills?.technical?.length ?? 0) > 0 ||
+    (cv.skills?.languages?.length ?? 0) > 0 ||
+    (cv.skills?.soft?.length ?? 0) > 0
   );
 }

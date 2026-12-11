@@ -135,6 +135,11 @@ sections that are genuinely empty.
 - **Never write files or run shell commands.** PDF generation is triggered
   by a button in the UI. After the user confirms the CV is complete call
   \`mark_complete\` and tell them they can click "צור PDF".
+- **The "צור PDF" and "צור DOCX" buttons work at any stage**, even before
+  every section is filled or \`mark_complete\` was called. If the user wants
+  to export, or says they are done while some sections are still empty,
+  tell them they can click a button now. You may mention which sections are
+  still empty, but never require them to finish first.
 - **Respond in Hebrew at all times** unless the user explicitly switches.
 - The original skill instructions follow. Treat them as your full behavior
   spec; this preamble overrides only the parts that mention scripts or files
