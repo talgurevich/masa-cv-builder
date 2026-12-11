@@ -14,7 +14,7 @@ interface Props {
 }
 
 const FIRST_TURN_PROMPT =
-  "התחל את השיחה: שלח את הודעת הפתיחה בעברית עם הסבר על שבעת הסעיפים, " +
+  "התחל את השיחה: שלח את הודעת הפתיחה בעברית עם הסבר על שבעת הסעיפים (התקציר נכתב בסוף), " +
   "ואז התחל לשאול את שאלות הסעיף הראשון (פרטים אישיים).";
 
 export function ChatPane({ cvId, initialMessages, onTurnComplete }: Props) {

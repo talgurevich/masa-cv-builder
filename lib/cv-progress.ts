@@ -41,13 +41,14 @@ export function cvProgress(cv: CVData): CVProgress {
     !!cv.meta?.last_updated;
 
   const sections: SectionProgress[] = [
+    // Conversation order: the summary is written last, from the whole CV.
     { key: "personal", label: "פרטים אישיים", done: personal },
-    { key: "summary", label: "תקציר", done: summary },
     { key: "education", label: "השכלה", done: education },
     { key: "experience", label: "ניסיון תעסוקתי", done: experience },
     { key: "military", label: "ניסיון צבאי", done: military },
     { key: "volunteering", label: "התנדבויות", done: volunteering },
     { key: "skills", label: "כישורים", done: skills },
+    { key: "summary", label: "תקציר", done: summary },
   ];
 
   const done = sections.filter((s) => s.done).length;
