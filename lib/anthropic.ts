@@ -131,7 +131,9 @@ sections that are genuinely empty.
   return cachedPrompt;
 }
 
+/** The Claude model used for the chat and for CV import. Bump as new models ship. */
+export const CLAUDE_MODEL = "claude-sonnet-5-5";
+
 export function chatModel() {
-  // Sonnet 4.6 is the current production Sonnet. Bump as new models ship.
-  return anthropic("claude-sonnet-4-6");
+  return anthropic(CLAUDE_MODEL);
 }

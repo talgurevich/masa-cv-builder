@@ -115,15 +115,24 @@ export async function POST(
     ].join("\n"),
   };
 
-  const result = streamText({
-    model: chatModel(),
-    system: loadSystemPrompt(),
-    messages: [cvSnapshot, ...coreMessages],
-    tools,
-    maxSteps: 8,
-    experimental_providerMetadata: {
+  // ── Prompt caching ────────────────────────────────────────────────────
+  // The Anthropic provider only reads cacheControl from a message's
+  // providerOptions (a call-level setting is ignored), so the static system
+  // prompt goes in as its own system message carrying the breakpoint. That
+  // caches tools + system prompt; the CV snapshot after it changes per turn.
+  const systemPrompt: CoreMessage = {
+    role: "system",
+    content: loadSystemPrompt(),
+    providerOptions: {
       anthropic: { cacheControl: { type: "ephemeral" } },
     },
+  };
+
+  const result = streamText({
+    model: chatModel(),
+    messages: [systemPrompt, cvSnapshot, ...coreMessages],
+    tools,
+    maxSteps: 8,
     async onFinish({ text, response }) {
       // Wait for any in-flight per-tool write to complete, then ensure a
       // final flush. Belt-and-suspenders: covers the case where the last

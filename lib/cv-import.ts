@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { CVData } from "./cv-schema";
+import { CLAUDE_MODEL } from "./anthropic";
 
 const ExtractedSchema = z.object({
   personal: z
@@ -245,7 +246,7 @@ export async function extractCvFromUpload(source: ImportSource): Promise<CVData>
   }
 
   const response = await client.messages.create({
-    model: "claude-sonnet-4-6",
+    model: CLAUDE_MODEL,
     max_tokens: 4096,
     system: SYSTEM_PROMPT,
     tools: [EXTRACTION_TOOL],

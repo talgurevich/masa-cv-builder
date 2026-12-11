@@ -157,7 +157,7 @@ export async function POST(req, { params }) {
   await persistMessage(params.id, 'user', userMessage);
 
   const stream = streamText({
-    model: anthropic('claude-sonnet-4-6'),
+    model: anthropic('claude-sonnet-5-5'),
     system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' }}],
     messages: [...history.toAnthropic(), { role: 'user', content: userMessage }],
     tools: cvTools,                              // 8 tools, see §7
