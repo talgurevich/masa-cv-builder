@@ -1,4 +1,4 @@
-import { anthropic } from "@ai-sdk/anthropic";
+import { createAnthropic } from "@ai-sdk/anthropic";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -133,6 +133,23 @@ sections that are genuinely empty.
 
 /** The Claude model used for the chat and for CV import. Bump as new models ship. */
 export const CLAUDE_MODEL = "claude-sonnet-5-5";
+
+/**
+ * AI SDK v4 always sends `temperature: 0` when none is given (a default it drops in v5),
+ * and Sonnet 5.5 rejects the parameter. Strip it from the request body before it goes out.
+ */
+const anthropic = createAnthropic({
+  fetch: async (input, init) => {
+    if (typeof init?.body === "string") {
+      const body = JSON.parse(init.body);
+      if ("temperature" in body) {
+        delete body.temperature;
+        init = { ...init, body: JSON.stringify(body) };
+      }
+    }
+    return fetch(input, init);
+  },
+});
 
 export function chatModel() {
   return anthropic(CLAUDE_MODEL);
