@@ -250,7 +250,8 @@ export async function extractCvFromUpload(source: ImportSource): Promise<CVData>
     max_tokens: 4096,
     system: SYSTEM_PROMPT,
     tools: [EXTRACTION_TOOL],
-    tool_choice: { type: "tool", name: "save_cv" },
+    // Sonnet 5.5 rejects a forced tool_choice ("tool" / "any"), so the model is left on "auto";
+    // the system prompt tells it to call save_cv exactly once.
     messages: [{ role: "user", content: userContent }],
   });
 

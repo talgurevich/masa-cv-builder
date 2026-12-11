@@ -50,6 +50,7 @@ export async function POST(request: Request) {
     data = await extractCvFromUpload({ type: sourceType, data: buf });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
+    console.error("CV import failed:", e);
     return NextResponse.json(
       { error: `לא הצלחנו לנתח את הקובץ: ${msg}` },
       { status: 500 },
